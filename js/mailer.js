@@ -13,9 +13,9 @@
  *  5. Replace the three placeholder strings below
  */
 
-const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = '3Xa8PaHqfQdkpnILN';
+const EMAILJS_SERVICE_ID  = 'service_1km51ga';
+const EMAILJS_TEMPLATE_ID = 'template_im727t7';
 
 function initMailer() {
   if (typeof emailjs === 'undefined') {
