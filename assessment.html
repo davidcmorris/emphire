@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Assessment — Emphire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Emphire</h1>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Step 2 of 2 — Background Assessment</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Background Questionnaire</h2>
+      <p>For each question, select the response that best describes your actual experience or typical behavior. There are no right or wrong answers.</p>
+
+      <form id="assessmentForm" novalidate>
+        <div id="itemsContainer"></div>
+
+        <div id="formError" class="alert alert-error" style="display:none;">
+          Please answer all questions before submitting.
+        </div>
+
+        <div class="nav-row">
+          <a href="application.html" class="btn btn-secondary">Back</a>
+          <button type="submit" class="btn btn-primary">Submit Assessment</button>
+        </div>
+      </form>
+    </div>
+
+    <footer><p>&copy; 2026 Emphire</p></footer>
+  </div>
+
+  <script src="js/scoring.js"></script>
+  <script>
+    const items = getItems();
+    const container = document.getElementById('itemsContainer');
+    const progressFill = document.getElementById('progressFill');
+    const progressPct  = document.getElementById('progressPct');
+
+    // Render all items
+    items.forEach((item, idx) => {
+      const group = document.createElement('div');
+      group.className = 'likert-group';
+      group.innerHTML = `
+        <div class="likert-question">${idx + 1}. ${item.text}</div>
+        <div class="likert-scale" id="scale_${item.id}">
+          ${item.options.map((opt, i) => `
+            <div class="likert-option">
+              <input type="radio" name="${item.id}" id="${item.id}_${i}" value="${opt.points}">
+              <label for="${item.id}_${i}">${opt.label}</label>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(group);
+    });
+
+    // Progress tracking
+    document.getElementById('assessmentForm').addEventListener('change', () => {
+      const answered = items.filter(item =>
+        document.querySelector(`input[name="${item.id}"]:checked`)
+      ).length;
+      const pct = Math.round((answered / items.length) * 100);
+      progressFill.style.width = pct + '%';
+      progressPct.textContent  = pct + '%';
+    });
+
+    // Submit
+    document.getElementById('assessmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const err = document.getElementById('formError');
+      err.style.display = 'none';
+
+      const responses = {};
+      let allAnswered = true;
+
+      items.forEach(item => {
+        const checked = document.querySelector(`input[name="${item.id}"]:checked`);
+        if (!checked) {
+          allAnswered = false;
+        } else {
+          responses[item.id] = checked.value;
+        }
+      });
+
+      if (!allAnswered) {
+        err.style.display = 'block';
+        err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      sessionStorage.setItem('emphire_responses', JSON.stringify(responses));
+      window.location.href = 'results.html';
+    });
+  </script>
+</body>
+</html>

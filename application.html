@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employment Application — Emphire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Emphire</h1>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Step 1 of 2 — Employment Application</span>
+        <span>50%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Employment Application</h2>
+      <p>Please complete all required fields before continuing to the assessment.</p>
+
+      <form id="applicationForm" novalidate>
+
+        <div class="section-title">Personal Information</div>
+
+        <div class="form-group">
+          <label for="firstName">First Name <span class="required">*</span></label>
+          <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name <span class="required">*</span></label>
+          <input type="text" id="lastName" name="lastName" autocomplete="family-name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number <span class="required">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+        </div>
+        <div class="form-group">
+          <label for="city">City <span class="required">*</span></label>
+          <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+          <label for="state">State <span class="required">*</span></label>
+          <select id="state" name="state" required>
+            <option value="">— Select —</option>
+            <option>AL</option><option>AK</option><option>AZ</option><option>AR</option>
+            <option>CA</option><option>CO</option><option>CT</option><option>DE</option>
+            <option>FL</option><option>GA</option><option>HI</option><option>ID</option>
+            <option>IL</option><option>IN</option><option>IA</option><option>KS</option>
+            <option>KY</option><option>LA</option><option>ME</option><option>MD</option>
+            <option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+            <option>MO</option><option>MT</option><option>NE</option><option>NV</option>
+            <option>NH</option><option>NJ</option><option>NM</option><option>NY</option>
+            <option>NC</option><option>ND</option><option>OH</option><option>OK</option>
+            <option>OR</option><option>PA</option><option>RI</option><option>SC</option>
+            <option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+            <option>VT</option><option>VA</option><option>WA</option><option>WV</option>
+            <option>WI</option><option>WY</option>
+          </select>
+        </div>
+
+        <div class="section-title">Position & Licensing</div>
+
+        <div class="form-group">
+          <label for="position">Position Applying For <span class="required">*</span></label>
+          <select id="position" name="position" required>
+            <option value="">— Select —</option>
+            <option>Mortgage Loan Originator</option>
+            <option>Senior Mortgage Loan Originator</option>
+            <option>Loan Officer Assistant</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nmls">NMLS License Number (if currently licensed)</label>
+          <input type="text" id="nmls" name="nmls" placeholder="e.g. 1234567">
+        </div>
+        <div class="form-group">
+          <label for="statesLicensed">States Currently Licensed In</label>
+          <input type="text" id="statesLicensed" name="statesLicensed" placeholder="e.g. TX, FL, GA">
+        </div>
+
+        <div class="section-title">Work Experience</div>
+
+        <div class="form-group">
+          <label for="yearsMLO">Years of experience as a Mortgage Loan Originator <span class="required">*</span></label>
+          <select id="yearsMLO" name="yearsMLO" required>
+            <option value="">— Select —</option>
+            <option value="0">None / less than 1 year</option>
+            <option value="1">1–2 years</option>
+            <option value="3">3–5 years</option>
+            <option value="6">6–10 years</option>
+            <option value="11">More than 10 years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="avgVolume">Average annual closed loan volume in your best recent year</label>
+          <select id="avgVolume" name="avgVolume">
+            <option value="">— Select —</option>
+            <option value="0">Not yet applicable</option>
+            <option value="1">Under $5M</option>
+            <option value="2">$5M – $10M</option>
+            <option value="3">$10M – $20M</option>
+            <option value="4">$20M – $40M</option>
+            <option value="5">Over $40M</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="loanTypes">Loan types you have originated (check all that apply)</label>
+          <div id="loanTypes" style="display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.35rem;">
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="Conventional"> Conventional</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="FHA"> FHA</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="VA"> VA</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="USDA"> USDA</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="Jumbo"> Jumbo</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="Non-QM"> Non-QM</label>
+            <label class="checkbox-pill"><input type="checkbox" name="loanTypes" value="Reverse"> Reverse</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="currentEmployer">Current or Most Recent Employer</label>
+          <input type="text" id="currentEmployer" name="currentEmployer">
+        </div>
+        <div class="form-group">
+          <label for="prevRole">Previous Role / Title</label>
+          <input type="text" id="prevRole" name="prevRole">
+        </div>
+
+        <div class="section-title">Education</div>
+
+        <div class="form-group">
+          <label for="education">Highest Level of Education <span class="required">*</span></label>
+          <select id="education" name="education" required>
+            <option value="">— Select —</option>
+            <option value="1">High school diploma / GED</option>
+            <option value="2">Some college</option>
+            <option value="3">Associate's degree</option>
+            <option value="4">Bachelor's degree</option>
+            <option value="5">Graduate degree</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fieldOfStudy">Field of Study (if applicable)</label>
+          <input type="text" id="fieldOfStudy" name="fieldOfStudy" placeholder="e.g. Finance, Business, Economics">
+        </div>
+
+        <div id="formError" class="alert alert-error" style="display:none;"></div>
+
+        <div class="nav-row">
+          <a href="index.html" class="btn btn-secondary">Back</a>
+          <button type="submit" class="btn btn-primary">Continue to Assessment</button>
+        </div>
+
+      </form>
+    </div>
+
+    <footer><p>&copy; 2026 Emphire</p></footer>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const err = document.getElementById('formError');
+      err.style.display = 'none';
+
+      // Collect required fields
+      const required = this.querySelectorAll('[required]');
+      for (const field of required) {
+        if (!field.value.trim()) {
+          field.focus();
+          err.textContent = 'Please complete all required fields before continuing.';
+          err.style.display = 'block';
+          err.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+      }
+
+      // Collect loan types
+      const loanTypes = [...this.querySelectorAll('input[name="loanTypes"]:checked')]
+        .map(cb => cb.value);
+
+      // Save to sessionStorage
+      const data = {
+        firstName:       this.firstName.value.trim(),
+        lastName:        this.lastName.value.trim(),
+        email:           this.email.value.trim(),
+        phone:           this.phone.value.trim(),
+        city:            this.city.value.trim(),
+        state:           this.state.value,
+        position:        this.position.value,
+        nmls:            this.nmls.value.trim(),
+        statesLicensed:  this.statesLicensed.value.trim(),
+        yearsMLO:        this.yearsMLO.value,
+        avgVolume:       this.avgVolume.value,
+        loanTypes:       loanTypes,
+        currentEmployer: this.currentEmployer.value.trim(),
+        prevRole:        this.prevRole.value.trim(),
+        education:       this.education.value,
+        fieldOfStudy:    this.fieldOfStudy.value.trim(),
+      };
+      sessionStorage.setItem('emphire_application', JSON.stringify(data));
+      window.location.href = 'assessment.html';
+    });
+  </script>
+
+  <style>
+    .checkbox-pill input { display:none; }
+    .checkbox-pill {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 400;
+      background: #fff;
+      transition: all 0.12s;
+      user-select: none;
+    }
+    .checkbox-pill:has(input:checked) {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+  </style>
+</body>
+</html>

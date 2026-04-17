@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Results — Emphire</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Emphire</h1>
+    </header>
+
+    <div class="card">
+      <h2>Assessment Complete</h2>
+      <p>Thank you for completing the Emphire assessment. Your results are shown below and will be sent directly to the hiring manager.</p>
+
+      <!-- Score card -->
+      <div class="score-card" id="scoreCard">
+        <div class="score-badge" id="scoreBadge">—</div>
+        <h3 id="tierLabel">Calculating…</h3>
+        <p id="scoreDetail" style="color:var(--muted);font-size:0.9rem;"></p>
+      </div>
+
+      <!-- Domain breakdown -->
+      <div class="section-title">Score by Area</div>
+      <div id="domainBreakdown" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;"></div>
+
+      <!-- Send to hiring manager -->
+      <div class="section-title">Send Results to Hiring Manager</div>
+      <div class="form-group">
+        <label for="managerEmail">Hiring Manager Email <span class="required">*</span></label>
+        <input type="email" id="managerEmail" placeholder="manager@company.com">
+      </div>
+
+      <div id="sendStatus" class="alert" style="display:none;"></div>
+
+      <div class="nav-row">
+        <span></span>
+        <button id="sendBtn" class="btn btn-success" onclick="submitResults()">
+          Send Results
+        </button>
+      </div>
+
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:1rem;text-align:center;">
+        Results are sent directly to the hiring manager. No candidate data is stored by Emphire.
+      </p>
+    </div>
+
+    <footer><p>&copy; 2026 Emphire</p></footer>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/mailer.js"></script>
+  <script>
+    // ── Load and score ────────────────────────────────────────────────────────
+    const application = JSON.parse(sessionStorage.getItem('emphire_application') || '{}');
+    const responses   = JSON.parse(sessionStorage.getItem('emphire_responses')   || '{}');
+    const result      = scoreAssessment(responses);
+
+    // ── Render score badge ────────────────────────────────────────────────────
+    const badge = document.getElementById('scoreBadge');
+    badge.textContent = result.pct + '%';
+    badge.classList.add('score-' + result.tier);
+
+    document.getElementById('tierLabel').textContent = result.tierLabel;
+    document.getElementById('scoreDetail').textContent =
+      `Raw score: ${result.raw} out of ${result.max} points`;
+
+    // ── Domain breakdown ──────────────────────────────────────────────────────
+    const domainMaxes = {};
+    getItems().forEach(item => {
+      const max = Math.max(...item.options.map(o => o.points));
+      domainMaxes[item.domain] = (domainMaxes[item.domain] || 0) + max;
+    });
+
+    const domainContainer = document.getElementById('domainBreakdown');
+    Object.entries(result.domainScores).forEach(([domain, pts]) => {
+      const max = domainMaxes[domain] || 1;
+      const pct = Math.round((pts / max) * 100);
+      const chip = document.createElement('div');
+      chip.style.cssText = 'background:#f4f8fb;border:1px solid var(--border);border-radius:var(--radius);padding:0.65rem 0.85rem;';
+      chip.innerHTML = `
+        <div style="font-size:0.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:0.3rem;">${domain}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <div style="flex:1;height:5px;background:var(--border);border-radius:99px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:99px;"></div>
+          </div>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--primary);white-space:nowrap;">${pts}/${max}</span>
+        </div>
+      `;
+      domainContainer.appendChild(chip);
+    });
+
+    // ── Init mailer ───────────────────────────────────────────────────────────
+    initMailer();
+
+    // ── Send handler ──────────────────────────────────────────────────────────
+    function submitResults() {
+      const managerEmail = document.getElementById('managerEmail').value.trim();
+      const statusEl     = document.getElementById('sendStatus');
+      const sendBtn      = document.getElementById('sendBtn');
+
+      statusEl.style.display = 'none';
+      statusEl.className = 'alert';
+
+      if (!managerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(managerEmail)) {
+        statusEl.textContent = 'Please enter a valid hiring manager email address.';
+        statusEl.classList.add('alert-error');
+        statusEl.style.display = 'block';
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending…';
+
+      sendResults({ managerEmail, application, scoreResult: result })
+        .then(() => {
+          statusEl.textContent = `Results successfully sent to ${managerEmail}.`;
+          statusEl.classList.add('alert-success');
+          statusEl.style.display = 'block';
+          sendBtn.textContent = 'Sent ✓';
+          // Clear session data after successful send
+          sessionStorage.removeItem('emphire_application');
+          sessionStorage.removeItem('emphire_responses');
+        })
+        .catch(err => {
+          console.error(err);
+          statusEl.textContent = 'Unable to send results. Please check the EmailJS configuration or try again.';
+          statusEl.classList.add('alert-error');
+          statusEl.style.display = 'block';
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'Retry Send';
+        });
+    }
+  </script>
+</body>
+</html>
